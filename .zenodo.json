@@ -1,0 +1,13 @@
+{
+  "title": "A lower bound C >= 0.380662990878 for the Erdős minimum overlap constant (re-optimised certificates for the Corollary Labs proof)",
+  "upload_type": "software",
+  "creators": [{"name": "Ethan Nathaniel Lee"}],
+  "description": "<p>Computer-assisted proof that the Erdős minimum overlap constant (C_1b on Tao's optimisation-constants table) is at least 82223206029859902499829542701186215388519021359037700586949478536544381/215999999999999940292981639200000000000000000000000000000000000000000000 = 0.380662990878981135...</p><p>The proof is the 246-region proof of Corollary Labs, release v1.1.0 (github.com/corollarylabs/erdos-minimum-overlap-c5, commit a23da98, MIT), unchanged in tree, cuts, meshes and shift densities. New here: re-optimised positive-semidefinite certificates (diagonal and cut multipliers) for all 246 regions, which raise Corollary Labs' bound 0.380661541448 by 1.4494e-6. Checked with Corollary Labs' published exact verifier, run unmodified (./check.sh). Not refereed; not formalised in Lean. Prepared with AI assistance (Claude, Anthropic); see README section 7.</p>",
+  "license": "mit",
+  "keywords": ["Erdős minimum overlap problem", "Erdős problem 36", "lower bound", "computer-assisted proof", "semidefinite certificate"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da98", "relation": "isDerivedFrom", "resource_type": "software"},
+    {"identifier": "arXiv:1609.08000", "relation": "references", "resource_type": "publication-preprint"}
+  ],
+  "version": "1.0.0"
+}

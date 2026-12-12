@@ -1,0 +1,115 @@
+# A lower bound for the Erdős minimum overlap constant: C ≥ 0.380662990878
+
+**Status:** computer-assisted proof, checked by an exact (rational and integer) verifier. Not refereed.
+Not formalised in Lean. Prepared with AI assistance; see "Use of AI" below.
+
+Author: Ethan Nathaniel Lee (who answers for this result). Date found: 12 December 2026.
+
+## 1. Statement
+
+Let C be the Erdős minimum overlap constant, written C_1b in Terence Tao's table of optimisation constants
+([constants/1b](https://teorth.github.io/optimizationproblems/constants/1b.html)) and C_5 in the Corollary
+Labs release. In the form used here (Corollary Labs `PROOF.md`, section 1): for every Lebesgue-measurable
+h : [0,2] → [0,1] with ∫h = 1, put g = 1 − h on [0,2], extend both by zero, and let
+M(h) = sup over t of ∫ h(x) g(x+t) dx. Then C = inf over h of M(h). (Shifting [0,2] to [−1,1] gives the
+table's definition word for word.) That this continuous constant equals Erdős's discrete limit lim M(n)/n is
+known (Tao's 1b page, citing J. K. Haugland, "The minimum overlap problem revisited", arXiv:1609.08000 (2016)).
+
+**Theorem.** For every such h, M(h) ≥ L, where
+
+    L = 82223206029859902499829542701186215388519021359037700586949478536544381
+      / 215999999999999940292981639200000000000000000000000000000000000000000000
+      = 0.380662990878981135315…
+
+Hence C ≥ 0.380662990878 (rounded down).
+
+## 2. How big this is, honestly
+
+| Bound | Source | Gap to this result |
+|---|---|---|
+| 0.38063623 (Lean-checked) | [Sam2026i] on Tao's table | +2.676e-5 |
+| 0.38063625* | [Du2026-1b] on Tao's table, best listed on 12 Dec 2026 | +2.674e-5 |
+| 0.380661541448 | Corollary Labs v1.1.0 (not on the table) | **+1.4494e-6** |
+| 0.380662990878 | this result | — |
+
+Most of the gain over the table belongs to Corollary Labs. Their 246-region proof already gives
+0.380661541448. **This work adds 1.4494e-6 on top of it.** It is a re-tuning of their certificates, not a
+new method. Known upper bound for comparison: 0.3808548… (Tao's table), so the constant is now pinned to
+an interval of width about 1.92e-4.
+
+## 3. Method and credit
+
+The proof is the proof of **Corollary Labs, "Erdős minimum overlap: verified upper and lower bounds for C_5",
+release v1.1.0** ([github.com/corollarylabs/erdos-minimum-overlap-c5](https://github.com/corollarylabs/erdos-minimum-overlap-c5),
+commit `a23da98`, 3 Dec 2026, MIT licence). The argument (shift averaging, an exhaustive tree of 246 regions
+cut by linear moments of h, a positive-semidefinite certificate per region, and an exact interpolation
+error budget) is theirs and is written out in `upstream/PROOF.md`, copied unchanged.
+
+What is new here: in every one of the 246 regions, the diagonal D and the cut multipliers λ of the region's
+certificate were re-optimised by a log-barrier Newton method in floating point, with the region's tree, cuts,
+mesh and shift density w unchanged; then a safety margin of 2·10⁻⁷/L was added to D. The new certificates are
+in `leaves/`. The floating-point search tools are in `search/` (see its README); they are not needed for checking.
+
+Unchanged from Corollary Labs: `proof.json` (the tree; SHA-256 `bfda15d0…c5e6`, identical to theirs),
+`upstream/verify_bnb.py`, `upstream/PROOF.md`. Changed: all 246 files in `leaves/` (same names).
+
+## 4. Check it yourself (one command)
+
+Needs Python 3.10+ and g++ with OpenMP. About 2 minutes on 4 cores. Nothing is downloaded or sent.
+
+    ./check.sh              # hashes, then the exact check of all 246 regions, then the receipt comparison
+    ./check.sh --controls   # same, plus the verifier's sabotage controls (they must be rejected)
+
+`check.sh` runs Corollary Labs' own verifier, unmodified (its SHA-256 `d72af726…cfcd` is checked against
+the file at commit `a23da98`). The verifier re-derives every region's bound from `proof.json` and `leaves/`
+in exact rational arithmetic and proves each matrix positive definite with an exact integer residual bound.
+It does not read the saved receipts; `check.sh` only compares its fresh receipt with them afterwards.
+Expected last lines:
+
+    VERIFIED: 246 leaves; C_5 >= 0.380662990878 (rounded down); target 19033149/50000000 cleared strictly.
+         receipt is byte-identical to receipt.json
+    DONE: C >= 0.380662990878 re-checked.
+
+You can also run the verifier from Corollary Labs' own copy: clone their repository at `a23da98`, replace
+`lower-bound/leaves/` with ours, and run their documented command with `--target 19033149/50000000`.
+
+## 5. Files
+
+| File | What it is |
+|---|---|
+| `leaves/*.txt` (246) | The new region certificates (shift density w, diagonal D, multipliers λ) |
+| `proof.json` | The region tree and mesh per region, unchanged from Corollary Labs |
+| `receipt.json` | Exact per-region numbers from the verifier run (mass, base, losses, residual bounds, bound) |
+| `receipt_controls.json` | Same run with sabotage controls: deleted leaves and a 9/10-scaled diagonal are rejected |
+| `upstream/verify_bnb.py`, `upstream/PROOF.md` | Corollary Labs files, unchanged |
+| `check.sh` | The one-command check |
+| `search/` | Floating-point tools used to find the certificates (not needed for checking) |
+| `SHA256SUMS` | SHA-256 of every file |
+| `LICENSE`, `upstream/LICENSE-corollary-MIT.txt` | MIT for the new files; Corollary Labs' MIT licence for theirs |
+| `CITATION.cff`, `.zenodo.json` | How to cite this deposit and the work it builds on; Zenodo metadata |
+
+## 6. Limits
+
+- Computer-assisted proof, not refereed, not in Lean. Its correctness rests on the reduction in
+  `upstream/PROOF.md` (Corollary Labs; their repository includes an audit report, `lower-bound/audit/AUDIT.md`, which also describes an exact replay)
+  and on the verifier. A mistake in either affects both their bound and this one.
+- The verifier is Corollary Labs' code. A second checker written independently has not yet been run on these
+  certificates. (A floating-point re-implementation from `PROOF.md` matched their published bounds to 15
+  digits; that is evidence, not proof.)
+- The improvement is small (1.4494e-6) and comes from better-tuned certificates for the same proof.
+- No claim of literature priority beyond what is listed in section 2, checked on 12 December 2026.
+
+## 7. Use of AI
+
+The certificate re-optimisation code, the runs, the checks and this text were produced with AI assistance
+(Claude, Anthropic), working inside the author's research system, under the author's direction.
+
+Author's review: pending. This line will be replaced, before release v1.0.0, by the date on which the
+author read this text and personally ran `./check.sh --controls`.
+
+## 8. How to cite
+
+Ethan Nathaniel Lee, "A lower bound C ≥ 0.380662990878 for the Erdős minimum overlap constant (re-optimised
+certificates for the Corollary Labs proof)", Zenodo, 2026, DOI: TO BE ASSIGNED.
+Please also cite Corollary Labs Optimization Swarm, "Erdős minimum overlap: verified upper and lower bounds
+for C_5", v1.1.0, 2026, https://github.com/corollarylabs/erdos-minimum-overlap-c5 .

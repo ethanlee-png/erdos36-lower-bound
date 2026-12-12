@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these certificates, please cite this deposit and the Corollary Labs release it builds on."
+type: dataset
+title: "A lower bound C >= 0.380662990878 for the Erdős minimum overlap constant (re-optimised certificates for the Corollary Labs proof)"
+authors:
+  - name: "Ethan Nathaniel Lee"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+keywords: [Erdős minimum overlap, computer-assisted proof, semidefinite certificate, lower bound]
+references:
+  - type: software
+    title: "Erdős minimum overlap: verified upper and lower bounds for C_5"
+    authors:
+      - name: "Corollary Labs Optimization Swarm"
+    version: 1.1.0
+    date-released: 2026-12-03
+    license: MIT
+    repository-code: "https://github.com/corollarylabs/erdos-minimum-overlap-c5"
+    commit: a23da98
