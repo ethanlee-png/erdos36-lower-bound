@@ -70,6 +70,13 @@ Expected last lines:
          receipt is byte-identical to receipt.json
     DONE: C >= 0.380662990878 re-checked.
 
+A second exact checker, written independently from `PROOF.md` and sharing no code with Corollary Labs'
+verifier, is in `independent/` (Python 3 and numpy, about 7 minutes):
+
+    python3 -I independent/xcheck.py . --controls
+
+It accepted all 246 regions on 12 December 2026 (log in `independent/`), with the same bound to 36 digits.
+
 You can also run the verifier from Corollary Labs' own copy: clone their repository at `a23da98`, replace
 `lower-bound/leaves/` with ours, and run their documented command with `--target 19033149/50000000`.
 
@@ -84,6 +91,7 @@ You can also run the verifier from Corollary Labs' own copy: clone their reposit
 | `upstream/verify_bnb.py`, `upstream/PROOF.md` | Corollary Labs files, unchanged |
 | `check.sh` | The one-command check |
 | `search/` | Floating-point tools used to find the certificates (not needed for checking) |
+| `independent/` | A second exact checker written from `PROOF.md`, its README and its run log |
 | `SHA256SUMS` | SHA-256 of every file |
 | `LICENSE`, `upstream/LICENSE-corollary-MIT.txt` | MIT for the new files; Corollary Labs' MIT licence for theirs |
 | `CITATION.cff`, `.zenodo.json` | How to cite this deposit and the work it builds on; Zenodo metadata |
@@ -93,9 +101,9 @@ You can also run the verifier from Corollary Labs' own copy: clone their reposit
 - Computer-assisted proof, not refereed, not in Lean. Its correctness rests on the reduction in
   `upstream/PROOF.md` (Corollary Labs; their repository includes an audit report, `lower-bound/audit/AUDIT.md`, which also describes an exact replay)
   and on the verifier. A mistake in either affects both their bound and this one.
-- The verifier is Corollary Labs' code. A second checker written independently has not yet been run on these
-  certificates. (A floating-point re-implementation from `PROOF.md` matched their published bounds to 15
-  digits; that is evidence, not proof.)
+- Two exact checkers that share no code accept the certificates: Corollary Labs' verifier and the one in
+  `independent/`. Both check the same mathematics, so neither guards against an error in `PROOF.md` itself.
+  The second checker was written with the same AI assistance and has not been reviewed by an outside person.
 - The improvement is small (1.4494e-6) and comes from better-tuned certificates for the same proof.
 - No claim of literature priority beyond what is listed in section 2, checked on 12 December 2026.
 
