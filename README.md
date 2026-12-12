@@ -55,7 +55,8 @@ Unchanged from Corollary Labs: `proof.json` (the tree; SHA-256 `bfda15d0…c5e6`
 
 ## 4. Check it yourself (one command)
 
-Needs Python 3.10+ and g++ with OpenMP. About 2 minutes on 4 cores. Nothing is downloaded or sent.
+Needs Python 3.10+ and g++ with OpenMP (on macOS: `brew install gcc`, which `check.sh` then uses). About 2
+minutes on 4 cores. Nothing is downloaded or sent. Tested on x86-64 Linux and on Apple Silicon macOS.
 
     ./check.sh              # hashes, then the exact check of all 246 regions, then the receipt comparison
     ./check.sh --controls   # same, plus the verifier's sabotage controls (they must be rejected)
@@ -64,10 +65,15 @@ Needs Python 3.10+ and g++ with OpenMP. About 2 minutes on 4 cores. Nothing is d
 the file at commit `a23da98`). The verifier re-derives every region's bound from `proof.json` and `leaves/`
 in exact rational arithmetic and proves each matrix positive definite with an exact integer residual bound.
 It does not read the saved receipts; `check.sh` only compares its fresh receipt with them afterwards.
+
+On x86-64 Linux the fresh receipt is byte-identical to the shipped one. On machines where `long double`
+is a plain 64-bit double (for example Apple Silicon), the floating-point Cholesky proposes slightly
+different factors, so the integer residual bounds `residual_rho` (each still checked exactly against its
+margin) and the sabotage control's witness vector differ; `check.sh` confirms that nothing else does.
 Expected last lines:
 
     VERIFIED: 246 leaves; C_5 >= 0.380662990878 (rounded down); target 19033149/50000000 cleared strictly.
-         receipt is byte-identical to receipt.json
+         receipt is byte-identical to receipt.json   (on x86-64 Linux; elsewhere "receipt equals ... except residual_rho")
     DONE: C >= 0.380662990878 re-checked.
 
 A second exact checker, written independently from `PROOF.md` and sharing no code with Corollary Labs'
