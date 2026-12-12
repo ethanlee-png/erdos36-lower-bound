@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these certificates, please cite this deposit and the Corollary Labs release it builds on."
-type: dataset
+type: software
 title: "A lower bound C >= 0.380662990878 for the Erdős minimum overlap constant (re-optimised certificates for the Corollary Labs proof)"
 authors:
   - name: "Ethan Nathaniel Lee"

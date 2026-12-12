@@ -10,7 +10,7 @@ the proof is the certificate files plus the exact verifier.
   of one region, with the shift density w held fixed. Needs numpy and scipy.
 
 Not included: the short script that wrote the optimised values into the `leaves/*.txt` format and added the
-margin 2·10⁻⁷/L to D. It was not kept. This does not affect checking: the verifier checks the shipped
+margin 2·10⁻⁷/L to D (L = N/2, half the region's mesh size). It was not kept. This does not affect checking: the verifier checks the shipped
 certificate files exactly, whatever produced them.
 
 Note: these tools were run on Corollary Labs' original certificates as starting points, so with

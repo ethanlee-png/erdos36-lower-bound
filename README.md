@@ -46,8 +46,11 @@ cut by linear moments of h, a positive-semidefinite certificate per region, and 
 error budget) is theirs and is written out in `upstream/PROOF.md`, copied unchanged.
 
 What is new here: in every one of the 246 regions, the diagonal D and the cut multipliers λ of the region's
-certificate were re-optimised by a log-barrier Newton method in floating point, with the region's tree, cuts,
-mesh and shift density w unchanged; then a safety margin of 2·10⁻⁷/L was added to D. The new certificates are
+certificate were re-optimised by a log-barrier Newton method in floating point, with the region's tree, cuts
+and mesh unchanged and its shift density w held fixed; then a safety margin of 2·10⁻⁷/L, where L = N/2 is half
+the region's mesh size, was added to D. The w values in `leaves/` are Corollary Labs' values as re-written by
+our tools in double precision: the printed digits differ, and each value is within a relative 10⁻¹⁵ of
+theirs. The verifier checks the files exactly as shipped, so this does not affect the proof. The new certificates are
 in `leaves/`. The floating-point search tools are in `search/` (see its README); they are not needed for checking.
 
 Unchanged from Corollary Labs: `proof.json` (the tree; SHA-256 `bfda15d0…c5e6`, identical to theirs),
