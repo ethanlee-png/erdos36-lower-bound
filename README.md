@@ -36,15 +36,15 @@ Hence C ≥ 0.380662990878 (rounded down).
 
 | Bound | Source | This result is higher by |
 |---|---|---|
-| 0.38063623 (Lean-checked) | [Sam2026i] on Tao's table | +2.676e-5 |
-| 0.38063625* | [Du2026-1b] on Tao's table, best listed on 12 Dec 2026 | +2.674e-5 |
-| 0.380661541448 | Corollary Labs v1.1.0 (not on the table) | **+1.4494e-6** |
+| 0.38063623 (Lean-checked) | [Sam2026i] on Tao's table | +2.676 × 10⁻⁵ |
+| 0.38063625* | [Du2026-1b] on Tao's table, best listed on 12 Dec 2026 | +2.674 × 10⁻⁵ |
+| 0.380661541448 | Corollary Labs v1.1.0 (not on the table) | **+1.4494 × 10⁻⁶** |
 | 0.380662990878 | this result | — |
 
 Most of the gain over the table belongs to Corollary Labs. Their 246-region proof already gives
-0.380661541448. **This work adds 1.4494e-6 on top of it.** It is a re-optimisation of their certificates, not a
+0.380661541448. **This work adds 1.4494 × 10⁻⁶ on top of it.** It is a re-optimisation of their certificates, not a
 new method. For comparison, the best upper bound on Tao's table is 0.380854896843841683* [Son2026d], so the
-constant now lies in an interval of width about 1.92e-4.
+constant now lies in an interval of width about 1.92 × 10⁻⁴.
 
 An asterisk (*) follows the convention of Tao's table: it marks a bound whose verification is currently
 minimal (too large to check by hand and available only as a self-archived deposit), until a second party
@@ -127,7 +127,7 @@ You can also run the verifier from Corollary Labs' own copy: clone their reposit
 - Two exact checkers that share no code accept the certificates: Corollary Labs' verifier and the one in
   `independent/`. Both check the same mathematics, so neither guards against an error in `PROOF.md` itself.
   The second checker was written with the same AI assistance and has not been reviewed by an outside person.
-- The improvement is small (1.4494e-6) and comes from better-tuned certificates for the same proof.
+- The improvement is small (1.4494 × 10⁻⁶) and comes from better-tuned certificates for the same proof.
 - A search on 12 December 2026 (Tao's table and its open pull requests, Corollary Labs' repository, arXiv,
   OpenAlex, zbMATH Open and Crossref) found no published lower bound above 0.380661541448. No priority is
   claimed beyond that search.
@@ -140,7 +140,21 @@ The certificate re-optimisation code, the runs, the checks and this text were pr
 Author's review: the author read this text and ran `./check.sh --controls` on the author's own computer
 (Apple Silicon Mac) on 12 December 2026 at 3:59 PM PT: VERIFIED, 246 leaves.
 
-## 8. How to cite
+## 8. References
+
+- [Sam2026i] J. P. Samar, *A certified lower bound of 0.38063623 for Erdős's minimum overlap problem*, Lean 4
+  formalization, [jsamar/erdos36-lower-bound-lean4 @ `6cd3294`](https://github.com/jsamar/erdos36-lower-bound-lean4/tree/6cd32947f50778308988f564845b4fe4eabb715a),
+  registered as Palomar entry [PALOMAR-2026-12-07-000006 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000006&version=1), 7 December 2026.
+- [Du2026-1b] G. Du, *Unconditional Lean 4.36.0 lower bound (304509/800000 = 0.38063625) for the Erdős minimum
+  overlap constant*, December 2026, [formalization @ `e9c87134ed26`](https://github.com/math-optimization-problems/c1b-erdos-minimum-overlap-constant/tree/e9c87134ed396c7d0731979e90988e7e5eb2e4f6/lower-bound-lean).
+- [Son2026d] Sonny, *Exact N = 27,392 (D = 2^50) upper bound (C_1b ≤ 0.380854896843841683) for Erdős Problem #36*,
+  12 December 2026, [certificate and verifiers @ `d4e153f`](https://github.com/SonnyChecksIn/GoCheckYourself-Releases/tree/d4e153ffb10415de6bde88a9e03e5656d22bace9/collections/erdos36-upper-reclaim-v2).
+- Corollary Labs Optimization Swarm, *Erdős minimum overlap: verified upper and lower bounds for C_5*, release
+  v1.1.0, 3 December 2026, [github.com/corollarylabs/erdos-minimum-overlap-c5 @ `a23da98`](https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e706f9b3ef8c5906f1968a4d97d83) (MIT).
+- J. K. Haugland, *The minimum overlap problem revisited*, [arXiv:1609.08000](https://arxiv.org/abs/1609.08000), 2016.
+- T. Tao and contributors, table of optimization constants ([teorth/optimizationproblems](https://github.com/teorth/optimizationproblems)), page [constants/1b](https://teorth.github.io/optimizationproblems/constants/1b.html) (read 12 December 2026, commit `201e014`).
+
+## 9. How to cite
 
 Ethan Nathaniel Lee, "A lower bound C ≥ 0.380662990878 for the Erdős minimum overlap constant (re-optimised
 certificates for the Corollary Labs proof)", Zenodo, 2026, DOI: TO BE ASSIGNED.
