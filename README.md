@@ -157,6 +157,8 @@ Author's review: the author read this text and ran `./check.sh --controls` on th
 ## 9. How to cite
 
 Ethan Nathaniel Lee, "A lower bound C ≥ 0.380662990878 for the Erdős minimum overlap constant (re-optimised
-certificates for the Corollary Labs proof)", Zenodo, 2026, DOI: TO BE ASSIGNED.
+certificates for the Corollary Labs proof)", Zenodo, 2026, [doi:10.5281/zenodo.25139112](https://doi.org/10.5281/zenodo.25139112) (version 1.0.0;
+all versions: [10.5281/zenodo.25139111](https://doi.org/10.5281/zenodo.25139111)). Submitted to Tao's table as
+[pull request #754](https://github.com/teorth/optimizationproblems/pull/754).
 Please also cite Corollary Labs Optimization Swarm, "Erdős minimum overlap: verified upper and lower bounds
 for C_5", v1.1.0, 2026, https://github.com/corollarylabs/erdos-minimum-overlap-c5 .
