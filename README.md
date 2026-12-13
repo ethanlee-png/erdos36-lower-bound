@@ -1,7 +1,7 @@
 # A lower bound for the Erdős minimum overlap constant: C ≥ 0.380662990878
 
 **Status:** computer-assisted proof. Every certificate is accepted by an exact verifier whose final checks
-use only rational and integer arithmetic. Not refereed. Not formalised in Lean. Prepared with AI assistance;
+use only rational and integer arithmetic. Not peer-reviewed. Not formalised in Lean. Prepared with AI assistance;
 see section 7.
 
 Author: Ethan Nathaniel Lee (who answers for this result). Date found: 12 December 2026.
@@ -42,9 +42,14 @@ Hence C ≥ 0.380662990878 (rounded down).
 | 0.380662990878 | this result | — |
 
 Most of the gain over the table belongs to Corollary Labs. Their 246-region proof already gives
-0.380661541448. **This work adds 1.4494e-6 on top of it.** It is a re-tuning of their certificates, not a
+0.380661541448. **This work adds 1.4494e-6 on top of it.** It is a re-optimisation of their certificates, not a
 new method. For comparison, the best upper bound on Tao's table is 0.380854896843841683* [Son2026d], so the
 constant now lies in an interval of width about 1.92e-4.
+
+An asterisk (*) follows the convention of Tao's table: it marks a bound whose verification is currently
+minimal (too large to check by hand and available only as a self-archived deposit), until a second party
+confirms it (an independent replay, a registered Lean proof, a refereed publication or the maintainer's
+sign-off). This result and Corollary Labs' bound would both carry it.
 
 ## 3. Method and credit
 
@@ -56,7 +61,7 @@ error budget) is theirs and is written out in `upstream/PROOF.md`, copied unchan
 
 What is new here: in every one of the 246 regions, the diagonal D and the cut multipliers λ of the region's
 certificate were re-optimised by a log-barrier Newton method in floating point, with the region's tree, cuts
-and mesh unchanged and its shift density w held fixed; then a safety margin of 2·10⁻⁷/L, where L = N/2 is half
+and mesh unchanged and its shift density w held fixed; then a safety margin of 2·10⁻⁷/m, where m = N/2 is half
 the region's mesh size, was added to D. The w values in `leaves/` are Corollary Labs' values as re-written by
 the author's tools in double precision: the printed digits differ, and each value is within a relative 10⁻¹⁵ of
 theirs. The verifier checks the files exactly as shipped, so this does not affect the proof. The new certificates are
@@ -116,7 +121,7 @@ You can also run the verifier from Corollary Labs' own copy: clone their reposit
 
 ## 6. Limits
 
-- Computer-assisted proof, not refereed, not in Lean. Its correctness rests on the reduction in
+- Computer-assisted proof, not peer-reviewed, not in Lean. Its correctness rests on the reduction in
   `upstream/PROOF.md` (Corollary Labs; their repository includes an audit report, `lower-bound/audit/AUDIT.md`, which also describes an exact replay)
   and on the verifier. A mistake in either affects both their bound and this one.
 - Two exact checkers that share no code accept the certificates: Corollary Labs' verifier and the one in
