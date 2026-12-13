@@ -1,9 +1,18 @@
 # A lower bound for the Erdős minimum overlap constant: C ≥ 0.380662990878
 
-**Status:** computer-assisted proof, checked by an exact (rational and integer) verifier. Not refereed.
-Not formalised in Lean. Prepared with AI assistance; see "Use of AI" below.
+**Status:** computer-assisted proof. Every certificate is accepted by an exact verifier whose final checks
+use only rational and integer arithmetic. Not refereed. Not formalised in Lean. Prepared with AI assistance;
+see section 7.
 
 Author: Ethan Nathaniel Lee (who answers for this result). Date found: 12 December 2026.
+
+**In brief.** Split the numbers 1, 2, …, 2n into two sets of n numbers each. Shift one set against the
+other; at each shift, count the pairs that line up. Erdős asked how small the largest of these counts can be
+made. Divided by n, the answer tends to a constant C, which is known only to lie in a narrow interval.
+This note proves the lower bound C ≥ 0.380662990878. It does so by supplying new numerical certificates for
+an existing computer-assisted proof by Corollary Labs, and it raises their bound by 1.4494 × 10⁻⁶. Anyone can
+re-check the result with one command (section 4): Corollary Labs' own published verifier, run unmodified,
+accepts all 246 certificates, and so does a second exact checker written independently.
 
 ## 1. Statement
 
@@ -23,9 +32,9 @@ known (Tao's 1b page, citing J. K. Haugland, "The minimum overlap problem revisi
 
 Hence C ≥ 0.380662990878 (rounded down).
 
-## 2. How big this is, honestly
+## 2. Size of the improvement
 
-| Bound | Source | Gap to this result |
+| Bound | Source | This result is higher by |
 |---|---|---|
 | 0.38063623 (Lean-checked) | [Sam2026i] on Tao's table | +2.676e-5 |
 | 0.38063625* | [Du2026-1b] on Tao's table, best listed on 12 Dec 2026 | +2.674e-5 |
@@ -34,12 +43,12 @@ Hence C ≥ 0.380662990878 (rounded down).
 
 Most of the gain over the table belongs to Corollary Labs. Their 246-region proof already gives
 0.380661541448. **This work adds 1.4494e-6 on top of it.** It is a re-tuning of their certificates, not a
-new method. Known upper bound for comparison: 0.3808548… (Tao's table), so the constant is now pinned to
-an interval of width about 1.92e-4.
+new method. For comparison, the best upper bound on Tao's table is 0.380854896843841683* [Son2026d], so the
+constant now lies in an interval of width about 1.92e-4.
 
 ## 3. Method and credit
 
-The proof is the proof of **Corollary Labs, "Erdős minimum overlap: verified upper and lower bounds for C_5",
+The proof is that of **Corollary Labs, "Erdős minimum overlap: verified upper and lower bounds for C_5",
 release v1.1.0** ([github.com/corollarylabs/erdos-minimum-overlap-c5](https://github.com/corollarylabs/erdos-minimum-overlap-c5),
 commit `a23da98`, 3 Dec 2026, MIT licence). The argument (shift averaging, an exhaustive tree of 246 regions
 cut by linear moments of h, a positive-semidefinite certificate per region, and an exact interpolation
@@ -49,7 +58,7 @@ What is new here: in every one of the 246 regions, the diagonal D and the cut mu
 certificate were re-optimised by a log-barrier Newton method in floating point, with the region's tree, cuts
 and mesh unchanged and its shift density w held fixed; then a safety margin of 2·10⁻⁷/L, where L = N/2 is half
 the region's mesh size, was added to D. The w values in `leaves/` are Corollary Labs' values as re-written by
-our tools in double precision: the printed digits differ, and each value is within a relative 10⁻¹⁵ of
+the author's tools in double precision: the printed digits differ, and each value is within a relative 10⁻¹⁵ of
 theirs. The verifier checks the files exactly as shipped, so this does not affect the proof. The new certificates are
 in `leaves/`. The floating-point search tools are in `search/` (see its README); they are not needed for checking.
 
@@ -114,15 +123,17 @@ You can also run the verifier from Corollary Labs' own copy: clone their reposit
   `independent/`. Both check the same mathematics, so neither guards against an error in `PROOF.md` itself.
   The second checker was written with the same AI assistance and has not been reviewed by an outside person.
 - The improvement is small (1.4494e-6) and comes from better-tuned certificates for the same proof.
-- No claim of literature priority beyond what is listed in section 2, checked on 12 December 2026.
+- A search on 12 December 2026 (Tao's table and its open pull requests, Corollary Labs' repository, arXiv,
+  OpenAlex, zbMATH Open and Crossref) found no published lower bound above 0.380661541448. No priority is
+  claimed beyond that search.
 
 ## 7. Use of AI
 
 The certificate re-optimisation code, the runs, the checks and this text were produced with AI assistance
 (Claude, Anthropic), working inside the author's research system, under the author's direction.
 
-Author's review: pending. This line will be replaced, before release v1.0.0, by the date on which the
-author read this text and personally ran `./check.sh --controls`.
+Author's review: the author read this text and ran `./check.sh --controls` on the author's own computer
+(Apple Silicon Mac) on 12 December 2026 at 3:59 PM PT: VERIFIED, 246 leaves.
 
 ## 8. How to cite
 
